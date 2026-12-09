@@ -1,0 +1,11 @@
+﻿venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+models/
+*.h5
+*.pth
+*.pt
+*.pkl
+*.zip
