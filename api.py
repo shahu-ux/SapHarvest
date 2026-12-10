@@ -1,4 +1,3 @@
-
 import json
 import io
 import numpy as np
@@ -23,10 +22,12 @@ app = FastAPI(
 )
 
 
-# WordPress Local Website Connection
+# WordPress Live & Local Website Connection
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "http://sapharvest.gt.tc",
+        "https://sapharvest.gt.tc",
         "http://sapharvest.local",
         "https://sapharvest.local",
         "http://localhost",
@@ -180,73 +181,4 @@ async def predict(
         best_class = class_names[best_index]
 
         confidence = float(
-            predictions[best_index]
-        ) * 100
-
-        # Bangla Disease Information
-        info = get_info(best_class)
-
-        if info is None:
-
-            info = {
-                "name": pretty(best_class),
-                "symptoms": "এই রোগের বাংলা তথ্য এখনো যোগ করা হয়নি।",
-                "treatment": "স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
-            }
-
-        # Other Possibilities
-        other_possibilities = []
-
-        for index in top3[1:]:
-
-            index = int(index)
-
-            other_possibilities.append({
-
-                "disease": pretty(
-                    class_names[index]
-                ),
-
-                "confidence": round(
-                    float(predictions[index]) * 100,
-                    2
-                )
-
-            })
-
-        return {
-
-            "success": True,
-
-            "predicted_class": best_class,
-
-            "disease_name": info["name"],
-
-            "confidence": round(
-                confidence, 2
-            ),
-
-            "symptoms": info["symptoms"],
-
-            "treatment": info["treatment"],
-
-            "other_possibilities": other_possibilities,
-
-            "warning": (
-                "This is an AI-based prediction, "
-                "not a final medical or agricultural diagnosis."
-            ),
-
-            "low_confidence": confidence < 80
-
-        }
-
-    except HTTPException:
-        raise
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=500,
-            detail=f"Prediction failed: {str(e)}"
-        )
+            predictions

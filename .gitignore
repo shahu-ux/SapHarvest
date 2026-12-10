@@ -3,9 +3,6 @@
 __pycache__/
 *.pyc
 .env
-models/
-*.h5
-*.pth
-*.pt
-*.pkl
-*.zip
+.vscode/
+data/
+wordpress/
